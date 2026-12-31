@@ -139,7 +139,7 @@
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    /* ====== المقدمة (الواجهة بدون مربع) ====== */
+    /* ====== المقدمة (الواجهة الأولى فقط) ====== */
     .intro-view {
       display: none;
       width: 100%;
@@ -655,7 +655,7 @@
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
   <main class="scene">
-    <!-- 1. المقدمة (الواجهة الرئيسية) -->
+    <!-- 1. المقدمة (الواجهة الأولى فقط) -->
     <section class="intro-view show" id="introView">
       <div class="intro-step active" id="introStep0">
         <div class="hero-age-stage">
@@ -669,11 +669,11 @@
       </div>
 
       <div class="intro-step" id="introStepCount">
-        <h2 class="countdown-num" id="countdownText">جاااهيييز</h2>
+        <h1 class="countdown-num" id="countdownText">جاااهيييز</h1>
       </div>
 
       <div class="intro-step" id="introStep1">
-        <h2 class="intro-date">27 سنة من النور</h2>
+        <h1 class="intro-date">الواحد من سبتمبر</h1>
         <button class="btn" id="introNext1" type="button">كمل <span class="btn-heart">❤</span></button>
       </div>
 
@@ -690,7 +690,7 @@
 
     <!-- 2. الظرف -->
     <section class="envelope-view" id="envelopeView">
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح ظرف محمود">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح ظرف حمودي">
         <div class="flap"></div>
         <div class="pocket"></div>
         <div class="front-content">
@@ -731,7 +731,7 @@
         <button class="ghost-btn" id="backFromCakeBtn" type="button">↩ رجوع للرسالة</button>
       </div>
 
-      <h2 class="cake-title" id="cakeTitle">فكرك اذا بعيدة مابجبلك كيك وبخليك تتمنى<br>يلا يلا اتمنى امنية وانفخ على الشمعة</h2>
+      <h2 class="cake-title" id="cakeTitle">فكرك اذا بعيدة مابجبلك كيك وبخليك تتمنى<br>يلا يلا اتمنى امنية ونفوخ على الشمعة</h2>
 
       <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="انفخ الشمعة">
         <svg class="cake-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
@@ -795,7 +795,7 @@
 
   <script>
     const storyLines = [
-      { text: "محمود", cls: "hero" },
+      { text: "حمودي", cls: "hero" },
       { text: "هي اول سنة منبلشها مع بعض ولح تكون احلا سنة بسبب وجودك دخلت حياتي من فترة قصيرة بس كنت احلا جزء بسنتي كلها تفاصيلك حكيك وكلشي بخصك كلهن سعادة لقلبي كل لحظة بوجودك كلشي صار احلا" },
       { text: "انت نعمة دخلت حياتي مستحيل فرط فيها", cls: "accent" },
       { text: "سلمتك قلبي وانا واثقة انو مع حدا مستحيل يأذي حدا متل ايد حنونة محاوطتو بحذر وحب" },
@@ -808,8 +808,9 @@
       { text: "بشوف سعادتي فيك وبشوف فيك شريك عمر" },
       { text: "ابقى جنبو الاخر نفس فيني" },
       { text: "وهلئ بدي قلك", cls: "accent" },
-      { text: "كل عام وانت بخير والخير لقلبي وايامي", cls: "accent" },
       { text: "كل سنة وانت معي", cls: "accent" },
+      { text: "كل سنة وانت بخير والخير لأيامي وسنيني" },
+      { text: "والخير لقلبي" },
       { text: "ان شاء الله تكون سنة كلها خير عليك سنة الزعل بعيد عنك كل البعد والفرح محاوطك من كل جهة" },
       { text: "وعيونك ضل ضحكانة وابتسامتك ماتفارقك" },
       { text: "لح اتجهز لحبك ل ٣٦٥ يوم وكل يكبر ويزيد حبك بقلبي اكتر واكتر" },
@@ -837,6 +838,8 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+          } else {
+            entry.target.classList.remove('visible');
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -10px 0px' });
@@ -1219,8 +1222,8 @@
           galaxyCanvas.style.display = 'none';
           galaxyPhoto.classList.add('show');
           galaxyToggleBtn.style.display = 'none';
-          galaxyCaption.textContent = 'عمري ❤';
-          galaxySub.textContent = 'كل عام وانت بخير والخير لقلبي وايامي';
+          galaxyCaption.textContent = 'عمري❤';
+          galaxySub.textContent = 'كل سنة وانت الخير يا كل الخير';
           galaxyExtra.textContent = 'ناطره تجمعنا صور اكتر واكتر';
           toFinalFromGalaxyBtn.style.display = 'inline-flex';
         }, 380);
@@ -1300,7 +1303,7 @@
       cakeToGalaxyBtn.style.display = 'none';
       wishResult.classList.remove('show');
       wishResult.textContent = '';
-      cakeTitle.innerHTML = 'فكرك اذا بعيدة مابجبلك كيك وبخليك تتمنى<br>يلا يلا اتمنى امنية وانفخ على الشمعة';
+      cakeTitle.innerHTML = 'فكرك اذا بعيدة مابجبلك كيك وبخليك تتمنى<br>يلا يلا اتمنى امنية ونفوخ على الشمعة';
       document.querySelectorAll('.intro-step').forEach((s) => s.classList.remove('active'));
       document.getElementById('introStep0').classList.add('active');
       introView.classList.add('show');
