@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود — 27</title>
+  <title>حمودي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -139,7 +139,153 @@
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    /* ====== المقدمة (الواجهة الأولى فقط) ====== */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* ====== 0. صفحة القفل بكلمة السر ====== */
+    .lock-view {
+      display: none;
+      width: 100%;
+      max-width: 460px;
+      min-height: 75vh;
+      align-items: center;
+      justify-content: center;
+      animation: softFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .lock-view.show {
+      display: flex;
+    }
+
+    .lock-card {
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      padding: 36px 24px 30px;
+      background: linear-gradient(160deg, rgba(42, 27, 34, 0.88), rgba(20, 22, 27, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.62),
+        0 0 46px rgba(168, 53, 83, 0.2);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .lock-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy-glow), var(--burgundy-deep));
+    }
+
+    .lock-card.shake {
+      animation: shakeError 0.42s ease;
+    }
+
+    .lock-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--burgundy-glow), var(--burgundy-deep));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(109, 26, 47, 0.5);
+    }
+
+    .lock-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    .lock-title {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.85rem, 5.5vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 6px 26px rgba(168, 53, 83, 0.6);
+      line-height: 1.3;
+    }
+
+    .lock-subtitle {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(235, 230, 232, 0.68);
+      text-transform: uppercase;
+    }
+
+    .code-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 24px 0 14px;
+      direction: ltr;
+    }
+
+    .code-box {
+      width: clamp(42px, 12vw, 52px);
+      height: clamp(50px, 14vw, 60px);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-glow);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      caret-color: var(--burgundy-glow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .code-box:focus {
+      border-color: var(--burgundy-glow);
+      background: rgba(168, 53, 83, 0.16);
+      box-shadow: 0 0 0 3px rgba(168, 53, 83, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .code-box.filled {
+      border-color: rgba(240, 206, 216, 0.6);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .lock-hint {
+      margin: 8px 0 0;
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      color: rgba(240, 206, 216, 0.9);
+      text-shadow: 0 2px 14px rgba(168, 53, 83, 0.35);
+    }
+
+    .lock-error {
+      margin: 8px 0 0;
+      min-height: 1.4em;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ff9eb5;
+    }
+
+    .lock-hearts {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: rgba(240, 206, 216, 0.72);
+      letter-spacing: 6px;
+    }
+
+    /* ====== المقدمة (الواجهة الأولى بعد القفل) ====== */
     .intro-view {
       display: none;
       width: 100%;
@@ -655,8 +801,37 @@
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
   <main class="scene">
-    <!-- 1. المقدمة (الواجهة الأولى فقط) -->
-    <section class="intro-view show" id="introView">
+    <!-- 0. أول صفحة: القفل بكلمة السر -->
+    <section class="lock-view show" id="lockView">
+      <div class="lock-card" id="lockCard">
+        <div class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7zm3 8.73V17a1 1 0 1 1-2 0v-1.27a1.5 1.5 0 1 1 2 0z"/>
+          </svg>
+        </div>
+
+        <h1 class="lock-title">لشخصي المفضل ❤</h1>
+        <p class="lock-subtitle">ENTER OUR SECRET CODE TO OPEN</p>
+
+        <div class="code-inputs" id="codeInputs" role="group" aria-label="أدخل كلمة السر المكونة من 6 أرقام">
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 1" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 2" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 3" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 4" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 5" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 6" />
+        </div>
+
+        <p class="lock-hint">تلميح: الكلمة هي تاريخ ميلاد أميرتك</p>
+        <p class="lock-error" id="lockError" aria-live="polite"></p>
+
+        <button class="btn" id="unlockBtn" type="button">افتح السر <span class="btn-heart">❤</span></button>
+        <div class="lock-hearts" aria-hidden="true">❤ · ❤</div>
+      </div>
+    </section>
+
+    <!-- 1. المقدمة (الواجهة الأولى بعد القفل) -->
+    <section class="intro-view" id="introView">
       <div class="intro-step active" id="introStep0">
         <div class="hero-age-stage">
           <div class="hero-age-bg" aria-hidden="true">27</div>
@@ -908,12 +1083,103 @@
       document.addEventListener(evt, startMusic, { once: true, passive: true });
     });
 
+    const lockView = document.getElementById('lockView');
+    const lockCard = document.getElementById('lockCard');
+    const lockError = document.getElementById('lockError');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const codeBoxes = Array.from(document.querySelectorAll('.code-box'));
     const introView = document.getElementById('introView');
     const envelopeView = document.getElementById('envelopeView');
     const storyView = document.getElementById('storyView');
     const galaxyPage = document.getElementById('galaxyPage');
     const cakePage = document.getElementById('cakePage');
     const finalPage = document.getElementById('finalPage');
+
+    // غيّري كلمة السر هون (6 أرقام — مثلاً تاريخ ميلادك بصيغة DDMMYY)
+    const SECRET_CODE = '010999';
+
+    function getEnteredCode() {
+      return codeBoxes.map((b) => b.value).join('');
+    }
+
+    function updateFilledStyles() {
+      codeBoxes.forEach((b) => b.classList.toggle('filled', b.value.length > 0));
+    }
+
+    function verifyCode() {
+      const code = getEnteredCode();
+      if (code.length < 6) {
+        lockError.textContent = 'كمّل الـ 6 أرقام أولاً ❤';
+        return;
+      }
+      if (code === SECRET_CODE) {
+        lockError.textContent = '';
+        startMusic();
+        const r = lockCard.getBoundingClientRect();
+        for (let i = 0; i < 32; i++) {
+          spawnHeart(r.left + r.width / 2, r.top + r.height / 2, true);
+        }
+        setTimeout(() => {
+          lockView.classList.remove('show');
+          document.querySelectorAll('.intro-step').forEach((s) => s.classList.remove('active'));
+          document.getElementById('introStep0').classList.add('active');
+          introView.classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 380);
+      } else {
+        lockError.textContent = 'مو هي الكلمة.. جرّب تاريخ ميلاد أميرتك مرة ثانية';
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+        codeBoxes.forEach((b) => (b.value = ''));
+        updateFilledStyles();
+        codeBoxes[0].focus();
+      }
+    }
+
+    codeBoxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        const clean = e.target.value.replace(/\D/g, '').slice(-1);
+        e.target.value = clean;
+        lockError.textContent = '';
+        updateFilledStyles();
+        if (clean && idx < codeBoxes.length - 1) {
+          codeBoxes[idx + 1].focus();
+        } else if (getEnteredCode().length === 6) {
+          verifyCode();
+        }
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          codeBoxes[idx - 1].focus();
+          codeBoxes[idx - 1].value = '';
+          updateFilledStyles();
+        } else if (e.key === 'Enter') {
+          verifyCode();
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const digits = (e.clipboardData || window.clipboardData)
+          .getData('text')
+          .replace(/\D/g, '')
+          .slice(0, 6);
+        if (!digits) return;
+        digits.split('').forEach((d, i) => {
+          if (codeBoxes[i]) codeBoxes[i].value = d;
+        });
+        updateFilledStyles();
+        if (digits.length === 6) {
+          verifyCode();
+        } else if (codeBoxes[digits.length]) {
+          codeBoxes[digits.length].focus();
+        }
+      });
+    });
+
+    unlockBtn.addEventListener('click', verifyCode);
 
     function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1293,6 +1559,7 @@
       cakePage.classList.remove('show');
       galaxyPage.classList.remove('show');
       envelopeView.classList.remove('show');
+      introView.classList.remove('show');
       envelope.classList.remove('open');
       stopGalaxy();
       galaxyCanvas.style.display = 'block';
@@ -1304,9 +1571,10 @@
       wishResult.classList.remove('show');
       wishResult.textContent = '';
       cakeTitle.innerHTML = 'فكرك اذا بعيدة مابجبلك كيك وبخليك تتمنى<br>يلا يلا اتمنى امنية ونفوخ على الشمعة';
-      document.querySelectorAll('.intro-step').forEach((s) => s.classList.remove('active'));
-      document.getElementById('introStep0').classList.add('active');
-      introView.classList.add('show');
+      codeBoxes.forEach((b) => (b.value = ''));
+      updateFilledStyles();
+      lockError.textContent = '';
+      lockView.classList.add('show');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
