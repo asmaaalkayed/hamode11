@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حمودي</title>
+  <title>حمودي </title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -151,7 +151,7 @@
     .lock-view {
       display: none;
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       min-height: 75vh;
       align-items: center;
       justify-content: center;
@@ -166,7 +166,7 @@
       position: relative;
       width: 100%;
       border-radius: 28px;
-      padding: 36px 24px 30px;
+      padding: 36px 20px 30px;
       background: linear-gradient(160deg, rgba(42, 27, 34, 0.88), rgba(20, 22, 27, 0.94));
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
@@ -229,20 +229,21 @@
     .code-inputs {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       margin: 24px 0 14px;
       direction: ltr;
+      flex-wrap: nowrap;
     }
 
     .code-box {
-      width: clamp(42px, 12vw, 52px);
-      height: clamp(50px, 14vw, 60px);
-      border-radius: 14px;
+      width: clamp(34px, 9.8vw, 48px);
+      height: clamp(46px, 12.5vw, 58px);
+      border-radius: 13px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-glow);
       font-family: 'Tajawal', sans-serif;
-      font-size: 1.45rem;
+      font-size: clamp(1.1rem, 3.8vw, 1.4rem);
       font-weight: 800;
       text-align: center;
       outline: none;
@@ -813,13 +814,15 @@
         <h1 class="lock-title">لشخصي المفضل ❤</h1>
         <p class="lock-subtitle">ENTER OUR SECRET CODE TO OPEN</p>
 
-        <div class="code-inputs" id="codeInputs" role="group" aria-label="أدخل كلمة السر المكونة من 6 أرقام">
+        <div class="code-inputs" id="codeInputs" role="group" aria-label="أدخل كلمة السر المكونة من 8 أرقام">
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 1" />
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 2" />
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 3" />
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 4" />
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 5" />
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 6" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 7" />
+          <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 8" />
         </div>
 
         <p class="lock-hint">تلميح: الكلمة هي تاريخ ميلاد أميرتك</p>
@@ -1095,11 +1098,17 @@
     const cakePage = document.getElementById('cakePage');
     const finalPage = document.getElementById('finalPage');
 
-    // غيّري كلمة السر هون (6 أرقام — مثلاً تاريخ ميلادك بصيغة DDMMYY)
-    const SECRET_CODE = '010999';
+    const SECRET_CODE = '06082005';
+
+    function normalizeDigits(str) {
+      return str
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+        .replace(/\D/g, '');
+    }
 
     function getEnteredCode() {
-      return codeBoxes.map((b) => b.value).join('');
+      return normalizeDigits(codeBoxes.map((b) => b.value).join(''));
     }
 
     function updateFilledStyles() {
@@ -1108,8 +1117,8 @@
 
     function verifyCode() {
       const code = getEnteredCode();
-      if (code.length < 6) {
-        lockError.textContent = 'كمّل الـ 6 أرقام أولاً ❤';
+      if (code.length < SECRET_CODE.length) {
+        lockError.textContent = 'كمّل الـ 8 أرقام أولاً ❤';
         return;
       }
       if (code === SECRET_CODE) {
@@ -1139,13 +1148,13 @@
 
     codeBoxes.forEach((box, idx) => {
       box.addEventListener('input', (e) => {
-        const clean = e.target.value.replace(/\D/g, '').slice(-1);
+        const clean = normalizeDigits(e.target.value).slice(-1);
         e.target.value = clean;
         lockError.textContent = '';
         updateFilledStyles();
         if (clean && idx < codeBoxes.length - 1) {
           codeBoxes[idx + 1].focus();
-        } else if (getEnteredCode().length === 6) {
+        } else if (getEnteredCode().length === SECRET_CODE.length) {
           verifyCode();
         }
       });
@@ -1162,16 +1171,13 @@
 
       box.addEventListener('paste', (e) => {
         e.preventDefault();
-        const digits = (e.clipboardData || window.clipboardData)
-          .getData('text')
-          .replace(/\D/g, '')
-          .slice(0, 6);
+        const digits = normalizeDigits((e.clipboardData || window.clipboardData).getData('text')).slice(0, SECRET_CODE.length);
         if (!digits) return;
         digits.split('').forEach((d, i) => {
           if (codeBoxes[i]) codeBoxes[i].value = d;
         });
         updateFilledStyles();
-        if (digits.length === 6) {
+        if (digits.length === SECRET_CODE.length) {
           verifyCode();
         } else if (codeBoxes[digits.length]) {
           codeBoxes[digits.length].focus();
