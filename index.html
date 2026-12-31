@@ -381,48 +381,17 @@
       display: flex;
     }
 
-    .galaxy-box {
-      position: relative;
+    #galaxyCanvas {
       width: min(420px, 88vw);
       height: min(420px, 88vw);
+      display: block;
+      touch-action: none;
       border-radius: 22px;
-      overflow: hidden;
       box-shadow:
         0 26px 65px rgba(0, 0, 0, 0.5),
         0 0 50px rgba(168, 53, 83, 0.18);
       background:
         radial-gradient(circle at center, rgba(168, 53, 83, 0.18) 0%, rgba(16, 12, 18, 0.85) 65%, rgba(9, 8, 11, 0.92) 100%);
-    }
-
-    #galaxyCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-      z-index: 2;
-      transition: opacity 0.7s ease;
-    }
-
-    .galaxy-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-      opacity: 0;
-      transition: opacity 0.85s ease;
-    }
-
-    .galaxy-box.revealed .galaxy-photo {
-      opacity: 1;
-    }
-
-    .galaxy-box.revealed #galaxyCanvas {
-      opacity: 0;
-      pointer-events: none;
     }
 
     .galaxy-caption {
@@ -633,6 +602,7 @@
         <div class="pocket"></div>
         <div class="front-content">
           <div class="seal">❤</div>
+          
         </div>
       </div>
       <button class="btn" id="openBtn" type="button">يلا اكبسني لنشوف جوا <span class="btn-heart">❤</span></button>
@@ -652,10 +622,7 @@
       <div class="top-actions" style="margin-bottom: 6px;">
         <button class="ghost-btn" id="backToStoryBtn" type="button">↩ رجوع للكيكة</button>
       </div>
-      <div class="galaxy-box" id="galaxyBox">
-        <img class="galaxy-photo" id="galaxyPhoto" src="942334_2.jpg" alt="حمودي" />
-        <canvas id="galaxyCanvas"></canvas>
-      </div>
+      <canvas id="galaxyCanvas"></canvas>
       <p class="galaxy-caption" id="galaxyCaption">مفاجئة صغنوطة</p>
       <p class="galaxy-sub" id="galaxySub"></p>
       <p class="galaxy-extra" id="galaxyExtra"></p>
@@ -842,6 +809,7 @@
       }
     }
 
+    // محاولة تشغيل الأغنية فوراً عند دخول الرابط مع احتياط لأول لمسة/تمرير/مفتاح
     window.addEventListener('DOMContentLoaded', startMusic);
     window.addEventListener('load', startMusic);
     ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach((evt) => {
@@ -918,6 +886,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    // فتح الظرف
     const envelope = document.getElementById('envelope');
     function openEnvelope() {
       if (envelope.classList.contains('open')) return;
@@ -944,6 +913,8 @@
       }
     });
 
+    // من الرسالة إلى المجرة
+    // من الرسالة إلى الكيكة
     document.getElementById('pulseBtn').addEventListener('click', (e) => {
       const r = e.currentTarget.getBoundingClientRect();
       for (let i = 0; i < 28; i++) {
@@ -963,7 +934,6 @@
     });
 
     // ====== المجرة السحرية ======
-    const galaxyBox = document.getElementById('galaxyBox');
     const galaxyCanvas = document.getElementById('galaxyCanvas');
     const gCtx = galaxyCanvas.getContext('2d');
     const galaxyToggleBtn = document.getElementById('galaxyToggleBtn');
@@ -974,6 +944,7 @@
 
     let gParticles = [];
     let gAnimId = null;
+    let gMode = 'spiral';
     let gAngleOffset = 0;
     let gSpinSpeed = 0.012;
     let gSize = 360;
@@ -981,29 +952,81 @@
 
     function setupGalaxyCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = galaxyBox.getBoundingClientRect();
+      const rect = galaxyCanvas.getBoundingClientRect();
       gSize = Math.max(260, Math.round(rect.width));
       galaxyCanvas.width = gSize * dpr;
       galaxyCanvas.height = gSize * dpr;
       gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function initSpiralParticles() {
-      gParticles = [];
-      for (let i = 0; i < 1400; i++) {
-        const arm = i % 4;
-        const dist = Math.pow(Math.random(), 0.7) * (gSize * 0.44);
-        const baseAngle = dist * 0.032 + (arm * Math.PI * 2) / 4 + (Math.random() - 0.5) * 0.55;
-        gParticles.push({
-          dist,
-          baseAngle,
-          x: gSize / 2 + Math.cos(baseAngle) * dist,
-          y: gSize / 2 + Math.sin(baseAngle) * dist,
-          size: Math.random() * 1.8 + 0.8,
-          alpha: Math.random() * 0.65 + 0.35,
-          color: i % 5 === 0 ? '#a83553' : '#f4e6eb'
-        });
-      }
+    function buildGalaxyParticlesFromImage() {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = '942334_2.jpg';
+
+      const initFallbackParticles = () => {
+        gParticles = [];
+        for (let i = 0; i < 1400; i++) {
+          const arm = i % 4;
+          const dist = Math.pow(Math.random(), 0.7) * (gSize * 0.44);
+          const baseAngle = dist * 0.032 + (arm * Math.PI * 2) / 4 + (Math.random() - 0.5) * 0.55;
+          gParticles.push({
+            dist, baseAngle,
+            x: gSize / 2 + Math.cos(baseAngle) * dist,
+            y: gSize / 2 + Math.sin(baseAngle) * dist,
+            tx: gSize / 2 + (Math.random() - 0.5) * gSize * 0.55,
+            ty: gSize / 2 + (Math.random() - 0.5) * gSize * 0.55,
+            size: Math.random() * 1.8 + 0.8,
+            alpha: Math.random() * 0.65 + 0.35,
+            color: i % 5 === 0 ? '#a83553' : '#f4e6eb'
+          });
+        }
+      };
+
+      img.onload = () => {
+        try {
+          const off = document.createElement('canvas');
+          const grid = 64;
+          off.width = grid;
+          off.height = grid;
+          const oCtx = off.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          oCtx.drawImage(img, sx, sy, side, side, 0, 0, grid, grid);
+          const data = oCtx.getImageData(0, 0, grid, grid).data;
+          const pts = [];
+          const pad = gSize * 0.14;
+          const drawSize = gSize - pad * 2;
+
+          for (let y = 0; y < grid; y++) {
+            for (let x = 0; x < grid; x++) {
+              const idx = (y * grid + x) * 4;
+              const bright = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+              if (bright > 0.16 && Math.random() < bright * 1.05) {
+                const arm = pts.length % 4;
+                const dist = Math.pow(Math.random(), 0.72) * (gSize * 0.44);
+                const baseAngle = dist * 0.032 + (arm * Math.PI * 2) / 4 + (Math.random() - 0.5) * 0.5;
+                pts.push({
+                  dist, baseAngle,
+                  x: gSize / 2 + Math.cos(baseAngle) * dist,
+                  y: gSize / 2 + Math.sin(baseAngle) * dist,
+                  tx: pad + (x / (grid - 1)) * drawSize,
+                  ty: pad + (y / (grid - 1)) * drawSize,
+                  size: 0.9 + bright * 1.7,
+                  alpha: 0.35 + bright * 0.65,
+                  color: bright > 0.65 ? '#ffffff' : (bright > 0.38 ? '#f0ced8' : '#b84060')
+                });
+              }
+            }
+          }
+          gParticles = pts.length > 100 ? pts : [];
+          if (gParticles.length === 0) initFallbackParticles();
+        } catch (err) {
+          initFallbackParticles();
+        }
+      };
+      img.onerror = initFallbackParticles;
     }
 
     function animateGalaxy() {
@@ -1011,8 +1034,10 @@
       const cx = gSize / 2;
       const cy = gSize / 2;
 
-      gAngleOffset += gSpinSpeed;
-      gSpinSpeed += (0.012 - gSpinSpeed) * 0.04;
+      if (gMode === 'spiral') {
+        gAngleOffset += gSpinSpeed;
+        gSpinSpeed += (0.012 - gSpinSpeed) * 0.04;
+      }
 
       const grad = gCtx.createRadialGradient(cx, cy, 4, cx, cy, gSize * 0.45);
       grad.addColorStop(0, 'rgba(255, 225, 236, 0.25)');
@@ -1023,9 +1048,15 @@
 
       for (let i = 0; i < gParticles.length; i++) {
         const p = gParticles[i];
-        const a = p.baseAngle + gAngleOffset + (0.4 / (p.dist * 0.01 + 1));
-        let targetX = cx + Math.cos(a) * p.dist;
-        let targetY = cy + Math.sin(a) * p.dist * 0.56;
+        let targetX, targetY;
+        if (gMode === 'spiral') {
+          const a = p.baseAngle + gAngleOffset + (0.4 / (p.dist * 0.01 + 1));
+          targetX = cx + Math.cos(a) * p.dist;
+          targetY = cy + Math.sin(a) * p.dist * 0.56;
+        } else {
+          targetX = p.tx;
+          targetY = p.ty;
+        }
 
         if (gPointer.active) {
           const dx = p.x - gPointer.x;
@@ -1039,8 +1070,8 @@
           }
         }
 
-        p.x += (targetX - p.x) * 0.09;
-        p.y += (targetY - p.y) * 0.09;
+        p.x += (targetX - p.x) * (gMode === 'morph' ? 0.075 : 0.09);
+        p.y += (targetY - p.y) * (gMode === 'morph' ? 0.075 : 0.09);
 
         gCtx.globalAlpha = p.alpha;
         gCtx.fillStyle = p.color;
@@ -1053,7 +1084,7 @@
     }
 
     galaxyCanvas.addEventListener('pointermove', (e) => {
-      const r = galaxyBox.getBoundingClientRect();
+      const r = galaxyCanvas.getBoundingClientRect();
       gPointer.x = e.clientX - r.left;
       gPointer.y = e.clientY - r.top;
       gPointer.active = true;
@@ -1062,15 +1093,15 @@
     galaxyCanvas.addEventListener('pointerup', () => { gPointer.active = false; });
 
     function startGalaxy() {
-      galaxyBox.classList.remove('revealed');
       setupGalaxyCanvas();
+      gMode = 'spiral';
       gSpinSpeed = 0.035;
       galaxyToggleBtn.style.display = 'inline-flex';
       toFinalFromGalaxyBtn.style.display = 'none';
       galaxyCaption.textContent = 'مفاجئة صغنوطة';
       galaxySub.textContent = '';
       galaxyExtra.textContent = '';
-      initSpiralParticles();
+      if (gParticles.length === 0) buildGalaxyParticlesFromImage();
       if (!gAnimId) animateGalaxy();
     }
 
@@ -1086,15 +1117,17 @@
     });
 
     galaxyToggleBtn.addEventListener('click', () => {
-      gSpinSpeed = 0.14;
-      setTimeout(() => {
-        galaxyBox.classList.add('revealed');
-        galaxyToggleBtn.style.display = 'none';
-        galaxyCaption.textContent = 'عمري❤';
-        galaxySub.textContent = 'كل سنة وانت الخير يا كل الخير';
-        galaxyExtra.textContent = 'ناطره تجمعنا صور اكتر واكتر';
-        toFinalFromGalaxyBtn.style.display = 'inline-flex';
-      }, 380);
+      if (gMode === 'spiral') {
+        gSpinSpeed = 0.14;
+        setTimeout(() => {
+          gMode = 'morph';
+          galaxyToggleBtn.style.display = 'none';
+          galaxyCaption.textContent = 'عمري❤';
+          galaxySub.textContent = 'كل سنة وانت الخير يا كل الخير';
+          galaxyExtra.textContent = 'ناطره تجمعنا صور اكتر واكتر';
+          toFinalFromGalaxyBtn.style.display = 'inline-flex';
+        }, 380);
+      }
     });
 
     toFinalFromGalaxyBtn.addEventListener('click', () => {
