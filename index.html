@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>حمودي </title>
+  <title>حمودي </title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -379,6 +379,410 @@
       font-weight: 700;
       color: var(--text-soft);
       text-shadow: 0 3px 22px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 53, 83, 0.45);
+      line-height: 1.8;
+    }
+
+    .hero-date {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(235, 230, 232, 0.68);
+      text-transform: uppercase;
+    }
+
+    .countdown-num {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 0 38px rgba(168, 53, 83, 0.85);
+      animation: softFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-date {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.2rem, 6.5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 6px 32px rgba(168, 53, 83, 0.65);
+    }
+
+    .intro-text {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+      line-height: 2.1;
+      color: var(--text-soft);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ====== مشهد الظرف ====== */
+    .envelope-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      animation: softFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .envelope-view.show {
+      display: flex;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(430px, 92vw);
+      aspect-ratio: 1.5 / 1;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #7e1f38 0%, var(--burgundy-deep) 100%);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      perspective: 1200px;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.7),
+        0 0 42px rgba(168, 53, 83, 0.32);
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      background: linear-gradient(180deg, #982b48 0%, #561223 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.4));
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    .pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(135deg, #521122 0%, #2a0610 100%);
+      clip-path: polygon(0 100%, 0 28%, 50% 66%, 100% 28%, 100% 100%);
+    }
+
+    .front-content {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12%;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ece8ea, #918c96);
+      color: var(--burgundy-deep);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      animation: beat 2.3s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* ====== الرسالة فوق الخلفية مباشرة ====== */
+    .story-view {
+      display: none;
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+      padding: 18px 8px 40px;
+    }
+
+    .story-view.show { display: block; }
+
+    .story-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 0 4px;
+    }
+
+    .line {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.22rem, 3.1vw, 1.48rem);
+      line-height: 2.1;
+      color: var(--text-soft);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      filter: blur(5px);
+      transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s ease;
+      will-change: opacity, transform, filter;
+    }
+
+    .line.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .line.hero {
+      font-size: clamp(2.3rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 6px 28px rgba(168, 53, 83, 0.55);
+      margin-bottom: 8px;
+    }
+
+    .line.accent {
+      color: var(--text-glow);
+      font-weight: 700;
+      text-shadow: 0 0 26px rgba(168, 53, 83, 0.65);
+    }
+
+    .end-actions {
+      margin-top: 44px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .end-actions.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====== صفحة المجرة السحرية ====== */
+    .galaxy-page {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      min-height: 82vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 20px 10px 40px;
+      animation: softFadeIn 0.7s ease forwards;
+    }
+
+    .galaxy-page.show {
+      display: flex;
+    }
+
+    #galaxyCanvas {
+      width: min(420px, 88vw);
+      height: min(420px, 88vw);
+      display: block;
+      touch-action: none;
+      border-radius: 22px;
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(168, 53, 83, 0.18);
+      background:
+        radial-gradient(circle at center, rgba(168, 53, 83, 0.18) 0%, rgba(16, 12, 18, 0.85) 65%, rgba(9, 8, 11, 0.92) 100%);
+    }
+
+    .galaxy-photo {
+      display: none;
+      width: min(420px, 88vw);
+      height: min(420px, 88vw);
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(168, 53, 83, 0.25);
+      animation: softFadeIn 0.7s ease forwards;
+    }
+
+    .galaxy-photo.show {
+      display: block;
+    }
+
+    .galaxy-caption {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.35rem, 3.6vw, 1.7rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 0 22px rgba(168, 53, 83, 0.7);
+      min-height: 1.5em;
+    }
+
+    .galaxy-sub {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.08rem, 2.8vw, 1.25rem);
+      color: rgba(235, 230, 232, 0.88);
+      min-height: 1.4em;
+    }
+
+    .galaxy-extra {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.08rem, 2.8vw, 1.25rem);
+      color: rgba(255, 240, 245, 0.92);
+      text-shadow: 0 0 18px rgba(168, 53, 83, 0.45);
+      min-height: 1.4em;
+    }
+
+    .galaxy-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    /* ====== صفحة الكيكة والشمعة ====== */
+    .cake-view {
+      display: none;
+      width: 100%;
+      max-width: 560px;
+      min-height: 75vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+      padding: 20px 14px;
+      animation: softFadeIn 0.7s ease forwards;
+    }
+
+    .cake-view.show {
+      display: flex;
+    }
+
+    .cake-title {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.45rem, 3.8vw, 1.95rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 4px 24px rgba(168, 53, 83, 0.65);
+    }
+
+    .cake-stage {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cake-svg {
+      width: 220px;
+      height: auto;
+      filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.55));
+    }
+
+    .flame-group {
+      transform-origin: 110px 48px;
+      animation: flicker 1.4s ease-in-out infinite alternate;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .cake-stage.blown .flame-group {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08, 0.96) rotate(2deg); }
+      100% { transform: scale(0.95, 1.06) rotate(-1deg); }
+    }
+
+    .smoke {
+      opacity: 0;
+      transform-origin: 110px 48px;
+    }
+
+    .cake-stage.blown .smoke {
+      animation: smokeRise 2s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.75; transform: translateY(0) scale(0.8); }
+      60% { opacity: 0.45; transform: translateY(-28px) scale(1.4); }
+      100% { opacity: 0; transform: translateY(-54px) scale(1.9); }
+    }
+
+    .wish-result {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+      font-weight: 700;
+      color: var(--text-glow);
+      text-shadow: 0 0 22px rgba(168, 53, 83, 0.75);
+      min-height: 1.6em;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .wish-result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====== صفحة النهاية ====== */
+    .final-view {
+      display: none;
+      width: 100%;
+      max-width: 640px;
+      min-height: 75vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+      padding: 20px 14px 72px;
+      animation: softFadeIn 0.8s ease forwards;
+    }
+
+    .final-view.show {
+      display: flex;
+    }
+
+    .final-text {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.3rem, 3.4vw, 1.65rem);
+      line-height: 2.15;
+      color: var(--text-soft);
+      tex0, 0, 0, 0.65), 0 0 24px rgba(168, 53, 83, 0.45);
       line-height: 1.8;
     }
 
