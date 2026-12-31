@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> حمودي</title>
+  <title>محمود — 27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --burgundy: #6d1a2f;
@@ -139,12 +139,12 @@
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    /* ====== المقدمة (أول صفحة: اسم + جملة + 27 بالخلفية بدون أي مربع) ====== */
+    /* ====== المقدمة (الواجهة بدون مربع) ====== */
     .intro-view {
       display: none;
       width: 100%;
       max-width: 680px;
-      min-height: 70vh;
+      min-height: 75vh;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -160,7 +160,7 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       width: 100%;
       animation: softFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -175,8 +175,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 36px 16px;
-      min-height: 280px;
+      padding: 40px 16px 28px;
+      min-height: 310px;
       width: 100%;
       user-select: none;
     }
@@ -187,14 +187,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(8.5rem, 34vw, 17rem);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(9.5rem, 36vw, 18.5rem);
       font-weight: 700;
       line-height: 1;
-      color: rgba(168, 53, 83, 0.16);
-      text-shadow: 0 0 60px rgba(168, 53, 83, 0.18);
+      color: rgba(168, 53, 83, 0.14);
+      text-shadow: 0 0 70px rgba(168, 53, 83, 0.22);
       pointer-events: none;
       z-index: 0;
+    }
+
+    .hero-eyebrow {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: rgba(240, 206, 216, 0.85);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
     }
 
     .hero-name {
@@ -202,23 +216,35 @@
       z-index: 1;
       margin: 0;
       font-family: 'Amiri', serif;
-      font-size: clamp(3rem, 10vw, 5.2rem);
+      font-size: clamp(3.4rem, 11vw, 5.6rem);
       font-weight: 700;
       color: var(--text-glow);
-      text-shadow: 0 8px 34px rgba(168, 53, 83, 0.65);
-      line-height: 1.15;
+      text-shadow: 0 8px 36px rgba(168, 53, 83, 0.72), 0 2px 12px rgba(0, 0, 0, 0.45);
+      line-height: 1.1;
     }
 
     .hero-wish {
       position: relative;
       z-index: 1;
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       font-family: 'Amiri', serif;
-      font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+      font-size: clamp(1.3rem, 3.6vw, 1.85rem);
       font-weight: 700;
       color: var(--text-soft);
       text-shadow: 0 3px 22px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 53, 83, 0.45);
       line-height: 1.8;
+    }
+
+    .hero-date {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(235, 230, 232, 0.68);
+      text-transform: uppercase;
     }
 
     .countdown-num {
@@ -629,13 +655,15 @@
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
   <main class="scene">
-    <!-- 1. المقدمة (أول صفحة: اسم + جملة + 27 بالخلفية) -->
+    <!-- 1. المقدمة (الواجهة الرئيسية) -->
     <section class="intro-view show" id="introView">
       <div class="intro-step active" id="introStep0">
         <div class="hero-age-stage">
           <div class="hero-age-bg" aria-hidden="true">27</div>
-          
+          <p class="hero-eyebrow" dir="ltr">HAPPY BIRTHDAY</p>
+          <h1 class="hero-name">محمود</h1>
           <p class="hero-wish">كل عام وانت بخير والخير لقلبي وايامي ❤</p>
+          <p class="hero-date" dir="ltr">1 September</p>
         </div>
         <button class="btn" id="startAllBtn" type="button">يلا نبلش <span class="btn-heart">❤</span></button>
       </div>
