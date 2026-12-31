@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حمودي </title>
+<title>حمودي </title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -768,7 +768,7 @@
       justify-content: center;
       gap: 24px;
       text-align: center;
-      padding: 20px 14px;
+      padding: 20px 14px 72px;
       animation: softFadeIn 0.8s ease forwards;
     }
 
@@ -793,6 +793,77 @@
       color: var(--text-glow);
       text-shadow: 0 0 26px rgba(168, 53, 83, 0.75);
     }
+
+    /* سطر مخبّى تحت تحت بآخر الصفحة عاليمين */
+    .corner-whisper {
+      position: fixed;
+      right: 18px;
+      bottom: 14px;
+      z-index: 20;
+      border: 0;
+      background: transparent;
+      color: rgba(240, 206, 216, 0.78);
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      text-shadow: 0 0 14px rgba(168, 53, 83, 0.55);
+      transition: color 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .corner-whisper:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      text-shadow: 0 0 20px rgba(168, 53, 83, 0.9);
+    }
+
+    /* نافذة الرسالة السرية */
+    .secret-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 9, 12, 0.72);
+      backdrop-filter: blur(10px);
+      animation: softFadeIn 0.35s ease forwards;
+    }
+
+    .secret-modal.show {
+      display: flex;
+    }
+
+    .secret-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 26px;
+      padding: 32px 24px 26px;
+      background: linear-gradient(160deg, rgba(56, 9, 22, 0.92), rgba(20, 22, 27, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7), 0 0 46px rgba(168, 53, 83, 0.28);
+      text-align: center;
+    }
+
+    .secret-label {
+      margin: 0 0 12px;
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(168, 53, 83, 0.75);
+    }
+
+    .secret-body {
+      margin: 0 0 22px;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.18rem, 3.2vw, 1.42rem);
+      line-height: 2.05;
+      color: var(--text-soft);
+    }
   </style>
 </head>
 <body>
@@ -812,8 +883,8 @@
         </div>
 
         <h1 class="lock-title">لشخصي المفضل ❤</h1>
-        <p class="lock-subtitle">ENTER OUR SECRET CODE TO OPEN</p>
-
+<p class="lock-subtitle">ENTER THE PASSWORD</p>
+        
         <div class="code-inputs" id="codeInputs" role="group" aria-label="أدخل كلمة السر المكونة من 8 أرقام">
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 1" />
           <input class="code-box" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم 2" />
@@ -971,6 +1042,18 @@
     </section>
   </main>
 
+  <!-- سطر مخبّى تحت تحت بآخر الصفحة عاليمين -->
+  <button class="corner-whisper" id="cornerWhisperBtn" type="button" style="display: none;">او قلك… لسا بس شي صغير كمان ❤</button>
+
+  <!-- نافذة الرسالة السرية -->
+  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-label="رسالة صغيرة للمستقبل">
+    <div class="secret-card">
+      <p class="secret-label">لنا سوا… وللأبد ❤</p>
+      <p class="secret-body">ما بعرف شو مخبيلنا المستقبل بس الشي الوحيد اللي متاكدة منو انو بدي ياه يكون النا سوا بدي اللي بيناتنا يضل ويكبر ويصير اعمق واقوى مع الوقت بدي نضل نختار بعض بكل مرحلة بحياتنا ونبني ذكريات نرجعلها بعد سنين وبقلوبنا نفس الحب بتمنى ما نخسر ابدا عالمنا الصغير اللي عم نبنيه شو ما مرينا بظروف انا وانت نكبر ونختير جنب بعض كلمة للابد بتصير كتير حلوة لما بتخيلها معك</p>
+      <button class="btn" id="closeSecretBtn" type="button">سكّرها <span class="btn-heart">❤</span></button>
+    </div>
+  </div>
+
   <script>
     const storyLines = [
       { text: "حمودي", cls: "hero" },
@@ -1097,6 +1180,29 @@
     const galaxyPage = document.getElementById('galaxyPage');
     const cakePage = document.getElementById('cakePage');
     const finalPage = document.getElementById('finalPage');
+    const cornerWhisperBtn = document.getElementById('cornerWhisperBtn');
+    const secretModal = document.getElementById('secretModal');
+    const closeSecretBtn = document.getElementById('closeSecretBtn');
+
+    function syncWhisperVisibility() {
+      cornerWhisperBtn.style.display = finalPage.classList.contains('show') ? 'inline-flex' : 'none';
+    }
+
+    cornerWhisperBtn.addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      for (let i = 0; i < 24; i++) {
+        spawnHeart(r.left + r.width / 2, r.top + r.height / 2, true);
+      }
+      secretModal.classList.add('show');
+    });
+
+    closeSecretBtn.addEventListener('click', () => {
+      secretModal.classList.remove('show');
+    });
+
+    secretModal.addEventListener('click', (e) => {
+      if (e.target === secretModal) secretModal.classList.remove('show');
+    });
 
     const SECRET_CODE = '06082005';
 
@@ -1133,6 +1239,7 @@
           document.querySelectorAll('.intro-step').forEach((s) => s.classList.remove('active'));
           document.getElementById('introStep0').classList.add('active');
           introView.classList.add('show');
+          syncWhisperVisibility();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }, 380);
       } else {
@@ -1248,6 +1355,7 @@
     document.getElementById('startEnvelopeBtn').addEventListener('click', () => {
       introView.classList.remove('show');
       envelopeView.classList.add('show');
+      syncWhisperVisibility();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
@@ -1264,6 +1372,7 @@
       setTimeout(() => {
         envelopeView.classList.remove('show');
         storyView.classList.add('show');
+        syncWhisperVisibility();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         playStory();
       }, 650);
@@ -1287,6 +1396,7 @@
       setTimeout(() => {
         storyView.classList.remove('show');
         cakePage.classList.add('show');
+        syncWhisperVisibility();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 350);
     });
@@ -1315,6 +1425,7 @@
       galaxyCanvas.style.display = 'block';
       galaxyPhoto.classList.remove('show');
       cakePage.classList.add('show');
+      syncWhisperVisibility();
     });
 
     function setupGalaxyCanvas() {
@@ -1506,6 +1617,7 @@
       galaxyPage.classList.remove('show');
       stopGalaxy();
       finalPage.classList.add('show');
+      syncWhisperVisibility();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
@@ -1545,23 +1657,28 @@
     document.getElementById('backFromCakeBtn').addEventListener('click', () => {
       cakePage.classList.remove('show');
       storyView.classList.add('show');
+      syncWhisperVisibility();
     });
 
     cakeToGalaxyBtn.addEventListener('click', () => {
       cakePage.classList.remove('show');
       galaxyPage.classList.add('show');
+      syncWhisperVisibility();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       startGalaxy();
     });
 
     document.getElementById('backFromFinalBtn').addEventListener('click', () => {
       finalPage.classList.remove('show');
+      secretModal.classList.remove('show');
       galaxyPage.classList.add('show');
+      syncWhisperVisibility();
       if (gMode === 'spiral' && !gAnimId) animateGalaxy();
     });
 
     document.getElementById('backToStartBtn').addEventListener('click', () => {
       finalPage.classList.remove('show');
+      secretModal.classList.remove('show');
       cakePage.classList.remove('show');
       galaxyPage.classList.remove('show');
       envelopeView.classList.remove('show');
@@ -1581,6 +1698,7 @@
       updateFilledStyles();
       lockError.textContent = '';
       lockView.classList.add('show');
+      syncWhisperVisibility();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
